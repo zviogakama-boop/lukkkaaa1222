@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment • Urban Bite</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffc107;
+        }
+
+        .container {
+            background: #111;
+            border: 2px solid #ffc107;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(255, 193, 7, 0.15);
+            width: 900px;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .form-side {
+            flex: 1;
+            padding: 50px 60px;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #ddd;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 16px 20px;
+            background: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 12px;
+            color: #ffc107;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #ffc107;
+            box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.2);
+        }
+
+        .row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .row .input-group {
+            flex: 1;
+        }
+
+        .pay-btn {
+            width: 100%;
+            padding: 18px;
+            margin-top: 20px;
+            background: #ffc107;
+            color: black;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .pay-btn:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 193, 7, 0.3);
+        }
+
+        .image-side {
+            flex: 1;
+            background: linear-gradient(135deg, #222, #000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .card-image {
+            width: 320px;
+            height: 200px;
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            border-radius: 16px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image::before {
+            content: "VISA";
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 28px;
+            font-weight: bold;
+            color: rgba(0, 0, 0, 0.7);
+        }
+
+        .card-image::after {
+            content: "•••• •••• •••• ••••";
+            position: absolute;
+            bottom: 60px;
+            left: 25px;
+            font-size: 22px;
+            color: rgba(0, 0, 0, 0.85);
+            letter-spacing: 4px;
+        }
+
+        .card-details {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            right: 25px;
+            display: flex;
+            justify-content: space-between;
+            color: rgba(0, 0, 0, 0.8);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Form Side -->
+        <div class="form-side">
+            <h2>Payment Details</h2>
+            
+            <div class="input-group">
+                <label>Card Number</label>
+                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+            </div>
+
+            <div class="input-group">
+                <label>Cardholder Name</label>
+                <input type="text" id="cardName" placeholder="John Doe" required>
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label>Expiry Date</label>
+                    <select id="expiryYear" required>
+                        <option value="" disabled selected>Year</option>
+                        <option>2026</option>
+                        <option>2027</option>
+                        <option>2028</option>
+                        <option>2029</option>
+                        <option>2030</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>CVV</label>
+                    <input type="text" id="cvv" placeholder="123" maxlength="3" required>
+                </div>
+            </div>
+
+            <button class="pay-btn" id="payBtn">Pay Securely</button>
+        </div>
+
+        <!-- Visual Card Side -->
+        <div class="image-side">
+            <div class="card-image">
+                <div class="card-details">
+                    <div>
+                        <strong>Cardholder</strong><br>
+                        <span id="displayName">JOHN DOE</span>
+                    </div>
+                    <div style="text-align: right;">
+                        <strong>Expires</strong><br>
+                        <span id="displayExpiry">12/29</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+// Card number formatting
+document.getElementById("cardNumber").addEventListener("input", function (e) {
+    let value = e.target.value.replace(/\s/g, "");
+    let formatted = "";
+    for (let i = 0; i < value.length; i++) {
+        if (i > 0 && i % 4 === 0) formatted += " ";
+        formatted += value[i];
+    }
+    e.target.value = formatted;
+});
+
+// Live name preview
+document.getElementById("cardName").addEventListener("input", function (e) {
+    document.getElementById("displayName").textContent = 
+        e.target.value.toUpperCase() || "JOHN DOE";
+});
+
+// Payment Button
+document.getElementById("payBtn").addEventListener("click", function () {
+    const cardNumber = document.getElementById("cardNumber").value.trim();
+    const cardName = document.getElementById("cardName").value.trim();
+    const cvv = document.getElementById("cvv").value.trim();
+
+    if (!cardNumber || !cardName || !cvv) {
+        Swal.fire({
+            title: "Missing Information",
+            text: "Please fill all fields correctly.",
+            icon: "error",
+            background: "#111",
+            color: "#ffc107",
+            confirmButtonColor: "#ffc107"
+        });
+        return;
+    }
+
+    // Success Payment Alert + Redirect after OK
+    Swal.fire({
+        title: "Payment Successful!",
+        text: "Thank you for your payment ❤️",
+        icon: "success",
+        iconColor: "#ffc107",           // Gold success icon
+        background: "#111",
+        color: "#ffc107",
+        confirmButtonColor: "#ffc107",
+        confirmButtonText: "Go to Home",
+        allowOutsideClick: false
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = "mainpage.html";   // ← Redirects to main page
+        }
+    });
+});
+</script>
+
+</body>
+</html>

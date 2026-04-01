@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courier • Urban Bite</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: white;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        nav {
+            background: black;
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 100px;
+            border-bottom: 4px solid #ffc107;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo h2 {
+            font-size: 34px;
+            font-weight: bold;
+            color: #ffc107;
+            text-transform: lowercase;
+            letter-spacing: 2px;
+        }
+
+        .menu {
+            display: flex;
+            gap: 45px;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: #ffc107;
+        }
+
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: #ffc107;
+            transition: 0.3s;
+        }
+
+        .nav-item:hover::after,
+        .nav-item.active::after {
+            width: 100%;
+        }
+
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            padding: 50px 20px 30px;
+            background: linear-gradient(to bottom, #111, #0a0a0a);
+        }
+
+        .page-title h1 {
+            color: #ffc107;
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        /* Main Section */
+        .main {
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+        }
+
+        /* Courier Card */
+        .courier-card {
+            background: #111;
+            border: 4px solid #ffc107;
+            border-radius: 28px;
+            width: 460px;
+            padding: 45px 35px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(255, 193, 7, 0.2);
+        }
+
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 5px solid #ffc107;
+            margin-bottom: 25px;
+            object-fit: cover;
+        }
+
+        .courier-card h2 {
+            color: #ffc107;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .info {
+            margin: 20px 0;
+            font-size: 20px;
+        }
+
+        .info strong {
+            color: #ffc107;
+            margin-right: 10px;
+        }
+
+        /* Privacy Box */
+        .privacy-box {
+            background: #111;
+            border: 4px solid #ffc107;
+            border-radius: 28px;
+            padding: 45px;
+            flex: 1;
+        }
+
+        .privacy-box h2 {
+            color: #ffc107;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+
+        .privacy-box p {
+            color: #ddd;
+            line-height: 1.9;
+            font-size: 17.5px;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: black;
+            padding: 60px 100px 40px;
+            display: flex;
+            justify-content: space-around;
+            border-top: 4px solid #ffc107;
+            margin-top: auto;
+        }
+
+        .footer-col h3 {
+            color: #ffc107;
+            margin-bottom: 18px;
+            font-size: 22px;
+        }
+
+        .footer-col p {
+            color: #aaa;
+            margin-bottom: 10px;
+            font-size: 15.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">
+            <h2>urban bite</h2>
+        </div>
+        <div class="menu">
+            <a href="mainpage.html" class="nav-item">Home</a>
+            <a href="saklaso12onl.html" class="nav-item">Menu</a>
+            <a href="#" class="nav-item active">Courier</a>
+            <a href="card.html" class="nav-item">🛒 Cart</a>
+        </div>
+    </nav>
+
+    <!-- Page Title -->
+    <div class="page-title">
+        <h1>Courier Information</h1>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <!-- Courier Info Card -->
+        <div class="courier-card">
+            <img src="instagram-facebook-whatsapp-default-profile-600nw-2667099111.webp" 
+                 alt="Courier Profile" class="profile-img">
+            
+            <h2>Courier Name: Anonymous</h2>
+            
+            <div class="info">
+                <strong>Phone:</strong> 
+                <span id="phoneNumber">+1 (555) 123-4567</span>
+            </div>
+            
+            <div class="info">
+                <strong>Branch:</strong> 
+                78B Sunset Avenue
+            </div>
+        </div>
+
+        <!-- Privacy Notice -->
+        <div class="privacy-box">
+            <h2>✉️ Courier Privacy Notice</h2>
+            <p>
+                Our couriers operate under anonymity to ensure their safety, privacy, and efficiency during every delivery.
+            </p>
+            <p>
+                Each courier is assigned a secure contact line and system ID instead of a personal identity. 
+                This allows you to stay connected while protecting the people behind your order.
+            </p>
+            <p>
+                We believe great service doesn’t require recognition — only speed, reliability, and trust.
+            </p>
+            <p>
+                Your food is delivered professionally, safely, and always on time.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-col">
+            <h3>Urban Bite</h3>
+            <p>Thank you for choosing us.</p>
+        </div>
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>Email: support@urbanbite.com</p>
+            <p>Phone: +1 800 123 456</p>
+        </div>
+    </footer>
+
+<script>
+// Generate random realistic US phone number
+function generatePhoneNumber() {
+    const area = Math.floor(200 + Math.random() * 800);   // 200-999
+    const prefix = Math.floor(200 + Math.random() * 800);
+    const line = Math.floor(1000 + Math.random() * 9000);
+    return `+1 (${area}) ${prefix}-${line}`;
+}
+
+// Set phone number
+document.getElementById("phoneNumber").textContent = generatePhoneNumber();
+</script>
+
+</body>
+</html>

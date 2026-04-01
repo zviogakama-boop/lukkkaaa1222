@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Bite • Japanese Restaurant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            color: #ddd;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            background: #000;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 80px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #ffc107;
+        }
+
+        .logo h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ffc107;
+            text-transform: lowercase;
+            letter-spacing: 2px;
+        }
+
+        .menu {
+            display: flex;
+            gap: 45px;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: #ffc107;
+        }
+
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: #ffc107;
+            transition: 0.4s ease;
+        }
+
+        .nav-item:hover::after,
+        .nav-item.active::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            min-height: 90vh;
+            padding: 0 80px;
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('content.webp');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-content h3 {
+            color: #ffc107;
+            font-size: 22px;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        .hero-content h1 {
+            font-size: 68px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            color: #ccc;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: 700;
+            background: #ffc107;
+            color: black;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #ffed4e;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 193, 7, 0.4);
+        }
+
+        /* Yellow Bar */
+        .yellow-bar {
+            background: #ffc107;
+            color: black;
+            text-align: center;
+            padding: 25px 0;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 80px;
+            display: flex;
+            gap: 80px;
+            align-items: center;
+            background: #111;
+        }
+
+        .about-img {
+            flex: 1;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            color: #ffc107;
+            font-size: 42px;
+            margin-bottom: 25px;
+        }
+
+        .about-text p {
+            font-size: 18px;
+            color: #ccc;
+            margin-bottom: 40px;
+        }
+
+        /* Feature Cards */
+        .features {
+            display: flex;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: #1a1a1a;
+            border: 2px solid #ffc107;
+            border-radius: 16px;
+            padding: 30px 25px;
+            text-align: center;
+            flex: 1;
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 193, 7, 0.2);
+        }
+
+        .feature-card h4 {
+            color: #ffc107;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #aaa;
+            font-size: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero, .about {
+                flex-direction: column;
+                text-align: center;
+                padding: 60px 40px;
+            }
+            .hero-content h1 {
+                font-size: 52px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">
+            <h2>urban bite</h2>
+        </div>
+        <div class="menu">
+            <a href="#" class="nav-item active">Home</a>
+            <a href="saklaso12onl.html" class="nav-item">Menu</a>
+            <a href="corier.html" class="nav-item">Courier</a>
+            <a href="card.html" class="nav-item">
+                🛒
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h3>WELCOME TO</h3>
+            <h1>URBAN BITE</h1>
+            <p>Japanese Roots.<br>City Soul.</p>
+            <a href="saklaso12onl.html" class="btn">Explore Menu</a>
+        </div>
+    </section>
+
+    <!-- Yellow Bar -->
+    <div class="yellow-bar">
+        ABOUT US
+    </div>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="about-img">
+            <img src="images.jfif" alt="Urban Bite Restaurant">
+        </div>
+        
+        <div class="about-text">
+            <h2>Experience Japan in the Heart of the City</h2>
+            <p>
+                At Urban Bite, we blend authentic Japanese flavors with the energy of modern city life. 
+                Fresh ingredients, precise techniques, and warm hospitality come together to create 
+                unforgettable dining moments.
+            </p>
+
+            <!-- Feature Cards -->
+            <div class="features">
+                <div class="feature-card">
+                    <h4>🍣 Fresh Ingredients</h4>
+                    <p>Daily sourced seafood and premium produce</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🔥 Master Chefs</h4>
+                    <p>Traditional techniques with modern flair</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🌆 Urban Vibe</h4>
+                    <p>Energetic atmosphere for every occasion</p>
+                </div>
+            </div>
+
+            <a href="saklaso12onl.html" class="btn" style="margin-top: 40px;">View Full Menu</a>
+        </div>
+    </section>
+
+</body>
+</html>
